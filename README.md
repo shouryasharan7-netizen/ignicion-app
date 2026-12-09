@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hybrid Heritage Guardian (`ignicion-app`)
 
-## Getting Started
+**Live Demo:** [ignicion-app.vercel.app](https://ignicion-app.vercel.app)
 
-First, run the development server:
+An interactive cultural preservation platform built to connect younger audiences and artisans around Indian heritage through AR craft masterclasses, real-time IoT museum conservation telemetry, folk art mini-games, and verifiable Geographical Indication (GI) provenance certificates.
+
+---
+
+## Key Capabilities
+
+* **AR Craft Masterclasses (`ARLearningZone`):** Interactive spatial learning experiences for traditional crafts such as Warli tribal art, Dabu printing, Chhau masks, and Pattachitra.
+* **IoT Museum Telemetry (`IoTDashboard`):** Real-time environmental monitoring dashboard tracking conservation metrics for heritage exhibits.
+* **Artisan Marketplace & Upload Studio (`ArtisanMarketplace`, `ArtisanUploadStudio`):** Tools for artisans to showcase authentic works and manage provenance records.
+* **Verifiable GI Provenance (`BlockchainVerificationModal`):** Cryptographic certificate verification flow for authentic regional crafts.
+* **Interactive Cultural Games (`HeritageGamesHub`, `CulturalGames`):** Playable folk-art challenges designed for mobile and desktop accessibility.
+
+---
+
+## Tech Stack
+
+* **Framework:** Next.js 16 (App Router), React 19, TypeScript
+* **UI & Styling:** Tailwind CSS v4, shadcn/ui, `@base-ui/react`, Lucide icons, Sonner
+* **Deployment:** Vercel
+
+---
+
+## Run Locally
 
 ```bash
+git clone https://github.com/shouryasharan7-netizen/ignicion-app.git
+cd ignicion-app
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* `npm run dev` — Start development server
+* `npm run build` — Create production build
+* `npm run lint` — Run ESLint checks
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Licensed under the [MIT License](LICENSE).
