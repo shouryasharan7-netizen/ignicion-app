@@ -52,23 +52,26 @@ export default function App() {
 
   // Load persistence from localStorage on client mount
   useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem('hhg_lang') as Language;
-      const savedRole = localStorage.getItem('hhg_role') as UserRole;
-      const savedPoints = localStorage.getItem('hhg_points');
-      const savedLevel = localStorage.getItem('hhg_level');
-      const savedCerts = localStorage.getItem('hhg_certs');
-      const savedEntered = localStorage.getItem('hhg_entered');
+    const timer = setTimeout(() => {
+      try {
+        const savedLang = localStorage.getItem('hhg_lang') as Language;
+        const savedRole = localStorage.getItem('hhg_role') as UserRole;
+        const savedPoints = localStorage.getItem('hhg_points');
+        const savedLevel = localStorage.getItem('hhg_level');
+        const savedCerts = localStorage.getItem('hhg_certs');
+        const savedEntered = localStorage.getItem('hhg_entered');
 
-      if (savedLang) setCurrentLanguage(savedLang);
-      if (savedRole) setUserRole(savedRole);
-      if (savedPoints) setUserPoints(parseInt(savedPoints));
-      if (savedLevel) setUserLevel(parseInt(savedLevel));
-      if (savedCerts) setUserCertificates(JSON.parse(savedCerts));
-      if (savedEntered === 'true') setHasEntered(true);
-    } catch (err) {
-      console.warn('LocalStorage load notification:', err);
-    }
+        if (savedLang) setCurrentLanguage(savedLang);
+        if (savedRole) setUserRole(savedRole);
+        if (savedPoints) setUserPoints(parseInt(savedPoints));
+        if (savedLevel) setUserLevel(parseInt(savedLevel));
+        if (savedCerts) setUserCertificates(JSON.parse(savedCerts));
+        if (savedEntered === 'true') setHasEntered(true);
+      } catch (err) {
+        console.warn('LocalStorage load notification:', err);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   // Save changes to localStorage

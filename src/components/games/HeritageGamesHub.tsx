@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Language, Quest } from '@/types/heritage';
 import { initialQuests, triviaQuestions, sacredMotifs } from '@/data/heritageData';
 import { getTranslation } from '@/lib/translations';
@@ -111,13 +111,7 @@ export const HeritageGamesHub: React.FC<HeritageGamesHubProps> = ({
     isMatched: boolean;
   }
 
-  const [memoryCards, setMemoryCards] = useState<MemoryCard[]>([]);
-  const [firstFlippedIndex, setFirstFlippedIndex] = useState<number | null>(null);
-  const [secondFlippedIndex, setSecondFlippedIndex] = useState<number | null>(null);
-  const [movesCount, setMovesCount] = useState<number>(0);
-  const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
-
-  const initMemoryGame = () => {
+  const buildShuffledDeck = (): MemoryCard[] => {
     // 6 pairs = 12 cards
     const selectedMotifs = sacredMotifs.slice(0, 6);
     const deck: MemoryCard[] = [];
@@ -133,17 +127,22 @@ export const HeritageGamesHub: React.FC<HeritageGamesHubProps> = ({
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
     }
+    return deck;
+  };
 
-    setMemoryCards(deck);
+  const [memoryCards, setMemoryCards] = useState<MemoryCard[]>(buildShuffledDeck);
+  const [firstFlippedIndex, setFirstFlippedIndex] = useState<number | null>(null);
+  const [secondFlippedIndex, setSecondFlippedIndex] = useState<number | null>(null);
+  const [movesCount, setMovesCount] = useState<number>(0);
+  const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
+
+  const initMemoryGame = () => {
+    setMemoryCards(buildShuffledDeck());
     setFirstFlippedIndex(null);
     setSecondFlippedIndex(null);
     setMovesCount(0);
     setIsEvaluating(false);
   };
-
-  useEffect(() => {
-    initMemoryGame();
-  }, []);
 
   const handleCardClick = (index: number) => {
     if (isEvaluating) return;

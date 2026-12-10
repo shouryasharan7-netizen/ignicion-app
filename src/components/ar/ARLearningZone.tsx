@@ -74,8 +74,15 @@ export const ARLearningZone: React.FC<ARLearningZoneProps> = ({
 
   // Camera stream cleanup on unmount
   useEffect(() => {
+    const videoEl = videoRef.current;
     return () => {
-      stopCamera();
+      if (mediaStreamRef.current) {
+        mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+        mediaStreamRef.current = null;
+      }
+      if (videoEl) {
+        videoEl.srcObject = null;
+      }
       speechGuide.stop();
     };
   }, []);
