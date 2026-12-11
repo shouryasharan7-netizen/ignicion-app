@@ -2,6 +2,8 @@
 
 **Live Demo:** [ignicion-app.vercel.app](https://ignicion-app.vercel.app)
 
+![Hybrid Heritage Guardian Preview](docs/preview.png)
+
 An interactive cultural preservation platform built to connect younger audiences and artisans around Indian heritage through AR craft masterclasses, real-time IoT museum conservation telemetry, folk art mini-games, and verifiable Geographical Indication (GI) provenance certificates.
 
 ---
